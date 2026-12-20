@@ -1,0 +1,8 @@
+/* Tomek — kolory. Akcent (--num) zmieniaj razem z --num-rgb. */
+:root {
+  --bg: #14181b; --surface: #1d242a; --surface2: #232c33; --field: #10151a;
+  --text: #eef3f5; --muted: #8b98a1; --line: #2c353c;
+  --num: #ffbf47; --num-rgb: 255,191,71;    /* akcent: liczby, przyciski */
+  --tag: #3ecf8e;                            /* priorytet: postawa */
+  --ss: #8ab4ff;                             /* superserie */
+}

@@ -1,0 +1,8 @@
+/* Asia — kolory. Akcent (--num) zmieniaj razem z --num-rgb. */
+:root {
+  --bg: #15161c; --surface: #1e2029; --surface2: #252834; --field: #111218;
+  --text: #f1f0f6; --muted: #9296a6; --line: #2e3140;
+  --num: #c9a7ff; --num-rgb: 201,167,255;   /* akcent: liczby, przyciski */
+  --tag: #3ecf8e;                            /* priorytet: nogi / pod rower */
+  --ss: #8ab4ff;                             /* superserie */
+}

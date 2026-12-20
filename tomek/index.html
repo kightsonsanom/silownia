@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ściąga — Góra/Dół</title>
+<link rel="stylesheet" href="../common/css/style.css">
+<link rel="stylesheet" href="css/theme.css">
+<!-- Kolejność ma znaczenie: dane (własne) → silnik (wspólny, ../common) -->
+<script defer src="js/plan.js"></script>
+<script defer src="js/migrate.js"></script>
+<script defer src="../common/js/utils.js"></script>
+<script defer src="../common/js/storage.js"></script>
+<script defer src="../common/js/render.js"></script>
+<script defer src="../common/js/widgets.js"></script>
+<script defer src="../common/js/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+  </header>
+
+  <div class="lastbar" id="lastbar" hidden></div>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <main id="panels"></main>
+
+  <div class="legend">
+    <p><span class="dot">▎</span> zielony pasek = ćwiczenie priorytetowe dla postawy · <span class="cy">cyfry</span> = serie×powtórzenia</p>
+    <p><span class="tmp">tempo 3010</span> = 3 s w dół (ekscentryka), dynamicznie w górę; <span class="tmp">30X1</span> = jak wyżej + 1 s pauzy u góry (kontakt z mięśniem). Tempo tylko na głównych bojach.</p>
+    <p><span class="ssc">⇄ superseria (opcjonalnie)</span> — A → <b>od razu</b> B → <b>~60–90 s</b> → powtórz. Sens polega na braku przerwy między A i B — to skraca trening. Działa tylko dla par z <b>różnych partii</b> (np. push + pull); dlatego nie łączymy dwóch ćwiczeń core. Przerwy przy pojedynczych ćwiczeniach dotyczą zwykłych serii.</p>
+  </div>
+
+  <div class="tools">
+    <button class="btn" id="export" type="button">Kopiuj postępy</button>
+    <button class="btn ghost" id="reset" type="button">Wyczyść</button>
+  </div>
+  <p class="savenote" id="savenote">Ciężary i liczniki zapisują się automatycznie w tej przeglądarce. Kopia zapasowa: „Kopiuj postępy”.</p>
+  <a class="planlink" href="plan.html">pełny plan ↗</a>
+</div>
+</body>
+</html>

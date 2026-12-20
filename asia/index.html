@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan treningowy</title>
+<link rel="stylesheet" href="../common/css/style.css">
+<link rel="stylesheet" href="css/theme.css">
+<!-- Kolejność ma znaczenie: dane (własne) → silnik (wspólny, ../common) -->
+<script defer src="js/plan.js"></script>
+<script defer src="../common/js/utils.js"></script>
+<script defer src="../common/js/storage.js"></script>
+<script defer src="../common/js/render.js"></script>
+<script defer src="../common/js/widgets.js"></script>
+<script defer src="../common/js/app.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+  </header>
+
+  <div class="lastbar" id="lastbar" hidden></div>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <main id="panels"></main>
+
+  <div class="legend">
+    <p><span class="dot">▎</span> zielony pasek = nogi i pośladki — priorytet, przygotowanie pod rower · <span class="cy">cyfry</span> = serie×powtórzenia</p>
+    <p>Zakres powtórzeń, np. <b>8–12</b>: gdy we wszystkich seriach zrobisz górną granicę z dobrą techniką — następnym razem trochę więcej ciężaru.</p>
+    <p><span class="ssc">⇄ superseria (opcjonalnie)</span> — dwa ćwiczenia jedno po drugim bez przerwy, potem odpoczynek. Skraca trening, gdy brakuje czasu.</p>
+  </div>
+
+  <div class="tools">
+    <button class="btn" id="export" type="button">Kopiuj postępy</button>
+    <button class="btn ghost" id="reset" type="button">Wyczyść</button>
+  </div>
+  <p class="savenote" id="savenote">Ciężary i liczniki zapisują się automatycznie w tej przeglądarce. Kopia zapasowa: „Kopiuj postępy”.</p>
+  <a class="planlink" href="plan.html">pełny plan ↗</a>
+</div>
+</body>
+</html>
