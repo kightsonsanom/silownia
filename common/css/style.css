@@ -82,6 +82,12 @@ button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
 .mid { flex: 1 1 auto; min-width: 0; }
 .name { font-size: 17px; font-weight: 600; line-height: 1.3; }
 .meta { margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.vlink {
+  display: inline-block; margin-top: 7px; font-size: 13px; font-weight: 600;
+  color: var(--num); text-decoration: none;
+}
+.vlink:active, .vlink:hover { text-decoration: underline; }
+.sheet .vlink { margin-top: 0; font-size: inherit; font-weight: inherit; }
 .pill-tag {
   display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 6px;
   font-size: 11.5px; font-weight: 600; color: var(--tag); background: rgba(62,207,142,.12); vertical-align: middle;

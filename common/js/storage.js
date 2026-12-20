@@ -4,6 +4,7 @@
  *   sel:<exId>          → indeks wybranego wariantu
  *   done:<dayId>        → licznik ukończonych treningów
  *   last                → { day, ts } ostatnio zaliczony trening
+ *   tab                 → ostatnio otwarta zakładka (przywracana po ponownym otwarciu)
  *
  * opts.legacyKey + opts.migrate: jeśli pod storageKey nic nie ma, a pod legacyKey są
  * stare dane — migrate(stareDane) zwraca dane w nowym formacie. Stary klucz zostaje
@@ -65,6 +66,9 @@ Gym.createStore = function (storageKey, opts) {
     },
 
     last: function () { return data.last || null; },
+
+    tab: function () { return data.tab || null; },
+    setTab: function (id) { data.tab = id; save(); },
 
     clear: function () { data = {}; save(); }
   };

@@ -15,6 +15,7 @@
  *   log       — false = bez pola na ciężar (ćwiczenia z masą ciała)
  *   step      — krok przycisków −/+ (domyślnie weightStep)
  *   superset  — true = opcjonalna superseria z NASTĘPNYM ćwiczeniem
+ *   video     — link (https) do instrukcji wideo, np. YouTube
  *   (dostępne też: tempo, link, num — opis w tomek/js/plan.js)
  */
 window.Gym = window.Gym || {};
@@ -46,6 +47,7 @@ Gym.PLAN = {
       note: 'Przód uda i pośladki + plecy i klatka.',
       exercises: [
         { id: 'a1', name: 'Przysiad goblet', tag: 'pod rower', variants: ['Goblet', 'Sztanga'],
+          video: 'https://www.youtube.com/shorts/7-80HiXX1K8',
           meta: 'hantla przy klatce · stopy na szerokość bioder lub szerzej · kolana nad palcami · w dół ~2–3 s',
           sets: '3×8–12', rest: '90 s–2 min' },
         { id: 'a2', name: 'Mostek / hip thrust', tag: 'pod rower', variants: ['Mostek (podłoga)', 'Hip thrust (ławka)'],

@@ -13,6 +13,12 @@ Gym.render = (function () {
     ]);
   }
 
+  // ex.video: link do instrukcji wideo (tylko https)
+  function videoLink(ex) {
+    if (!ex.video || !/^https:\/\//.test(ex.video)) return null;
+    return el('a', { class: 'vlink', href: ex.video, target: '_blank', rel: 'noopener noreferrer' }, ['▶ Jak wykonać']);
+  }
+
   function exerciseRow(ex, idx) {
     var cls = 'row' + (ex.tag ? ' prio' : '');
     return el('div', { class: cls, 'data-ex': ex.id || null }, [
@@ -23,7 +29,8 @@ Gym.render = (function () {
             ex.name,
             ex.tag ? el('span', { class: 'pill-tag', text: ex.tag }) : null
           ]),
-          metaLine(ex)
+          metaLine(ex),
+          videoLink(ex)
         ]),
         el('div', { class: 'right' }, [
           el('div', { class: 'reps' }, [

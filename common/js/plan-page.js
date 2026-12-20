@@ -37,7 +37,9 @@
       return el('tr', null, [
         el('td', { text: String(i + 1) }),
         el('td', null, [
-          ex.name,
+          ex.video && /^https:\/\//.test(ex.video)
+            ? el('a', { class: 'vlink', href: ex.video, target: '_blank', rel: 'noopener noreferrer', text: ex.name + ' ▶' })
+            : ex.name,
           ex.tag ? el('span', { class: 'pp', text: ' ' + marker }) : null,
           ss ? el('span', { class: 'ss', text: ' ⇄' }) : null
         ]),

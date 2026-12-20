@@ -36,6 +36,7 @@
   });
 
   function show(id) {
+    store.setTab(id);
     tabsEl.querySelectorAll('.tab').forEach(function (t) {
       t.setAttribute('aria-selected', String(t.getAttribute('data-p') === id));
     });
@@ -44,6 +45,7 @@
     });
     window.scrollTo({ top: 0 });
   }
+
   tabsEl.addEventListener('click', function (e) {
     var t = e.target.closest('.tab');
     if (t) show(t.getAttribute('data-p'));
@@ -79,7 +81,10 @@
     }
   }
   refreshProgress();
-  show(P.warmup.id);
+  // otwórz zakładkę z poprzedniej wizyty (jeśli nadal istnieje w planie)
+  var saved = store.tab();
+  var validTabs = [P.warmup.id].concat(dayIds);
+  show(validTabs.indexOf(saved) >= 0 ? saved : P.warmup.id);
 
   // ---- zapis niemożliwy (np. plik otwarty lokalnie albo tryb prywatny) ----
   if (!store.canSave()) {

@@ -13,6 +13,7 @@
  *   step      — krok −/+ (domyślnie weightStep)
  *   superset  — true = opcjonalna superseria z NASTĘPNYM ćwiczeniem
  *   num       — własny numer wiersza (rozgrzewka)
+ *   video     — link (https) do instrukcji wideo, np. YouTube
  */
 window.Gym = window.Gym || {};
 
