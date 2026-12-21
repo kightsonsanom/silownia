@@ -81,6 +81,7 @@ Gym.PLAN = {
       note: 'Tył uda, pośladki, nogi jednonóż + plecy i barki.',
       exercises: [
         { id: 'b1', name: 'Martwy ciąg rumuński (RDL)', tag: 'pod rower', variants: ['Hantle', 'Sztanga'],
+          video: 'https://www.youtube.com/watch?v=fwvZM7bwf70',
           meta: 'plecy proste, biodra w tył, kolana lekko ugięte · ciężar blisko nóg · w dół do napięcia tyłu uda',
           sets: '3×8–12', rest: '2 min' },
         { id: 'b4', name: 'Przysiad wykroczny / bułgarski', tag: 'pod rower', variants: ['Wykroczny', 'Bułgarski'],
@@ -101,7 +102,8 @@ Gym.PLAN = {
           meta: 'żebra w dół, nie wyginaj pleców · ciężar = jedna hantla',
           sets: '2–3×8–12', rest: '90 s' },
         { id: 'b6', name: 'Wspięcia na palce stojąc (łydki)', tag: 'pod rower', superset: true,
-          meta: 'pełny zakres, 1 s pauzy u góry · można trzymać hantlę',
+          video: 'https://www.youtube.com/watch?v=2NsM7mM2z0g',
+          meta: 'pełny zakres, 1 s pauzy na dole · można trzymać hantlę',
           sets: '2×12–15', rest: '60 s' },
         { id: 'b7', name: 'Plank boczny', log: false,
           meta: 'łokieć pod barkiem, ciało w jednej linii',
