@@ -36,11 +36,13 @@ Gym.PLAN = {
   warmup: {
     id: 'warm',
     label: 'Rozgrzewka',
-    note: '~10 min przed każdym treningiem. Tygodnie 1–3: nauka techniki, lekki ciężar — zostaw ~3 powtórzenia w zapasie.',
+    note: '~12 min przed każdym treningiem. Tygodnie 1–3: nauka techniki, lekki ciężar — zostaw ~3 powtórzenia w zapasie.',
     items: [
       { name: 'Rower stacjonarny, lekko', meta: 'tempo, przy którym da się swobodnie rozmawiać', sets: '5 min' },
       { name: 'Mobilność', meta: 'krążenia bioder · wymachy nóg przód/bok · kot–krowa · krążenia ramion', sets: '~2 min' },
-      { name: 'Aktywacja', meta: 'mostek pośladkowy 1×12 · bird dog 1×6/str. · band pull-apart 1×15', sets: '~3 min' }
+      { name: 'Aktywacja', meta: 'mostek pośladkowy 1×12 · bird dog 1×6/str. · band pull-apart 1×15', sets: '~3 min' },
+      { name: 'Clamshell z gumą', meta: 'guma nad kolanami · stopy razem · otwieraj kolano bez obracania miednicy w tył',
+        video: 'https://www.youtube.com/watch?v=G_uGsV3B7Gs', sets: '1–2×12–15', per: '/str.' }
     ]
   },
 
@@ -51,10 +53,7 @@ Gym.PLAN = {
       note: 'Przód uda i pośladki + plecy i klatka.',
       exercises: [
         { id: 'a1', name: 'Przysiad goblet', tag: 'pod rower', variants: ['Goblet', 'Sztanga'],
-          video: [
-            { url: 'https://www.youtube.com/shorts/7-80HiXX1K8', label: 'Short', variant: 0 },
-            { url: 'https://www.youtube.com/watch?v=W1Kb-ri2780', label: 'Wideo', variant: 0 }
-          ],
+          video: [{ url: 'https://www.youtube.com/watch?v=W1Kb-ri2780', variant: 0 }],
           meta: 'hantla przy klatce · stopy na szerokość bioder lub szerzej · kolana nad palcami · w dół ~2–3 s',
           sets: '3×8–12', rest: '90 s–2 min' },
         { id: 'a2', name: 'Mostek / hip thrust', tag: 'pod rower',
@@ -64,9 +63,11 @@ Gym.PLAN = {
           meta: 'chwyt trochę szerzej niż barki · najpierw łopatki w dół, potem łokcie do żeber',
           sets: '3×10–12', rest: '90 s' },
         { id: 'a5', name: 'Wyciskanie hantli, ławka płaska',
+          video: 'https://www.youtube.com/watch?v=OPQieu1Z6GM',
           meta: 'łopatki ściągnięte · opuszczaj do linii klatki · za ciężko? pompki o ławkę · ciężar = jedna hantla',
           sets: '3×8–12', rest: '90 s' },
         { id: 'a6', name: 'Uginanie nóg na maszynie (leg curl)', tag: 'pod rower', superset: true,
+          video: 'https://www.youtube.com/watch?v=qkHQ8P4OnUE',
           meta: 'tył uda · powoli w dół',
           sets: '2×12–15', rest: '60 s' },
         { id: 'a7', name: 'Dead bug', log: false,
@@ -96,6 +97,7 @@ Gym.PLAN = {
           meta: 'stopy na szerokość bioder · nie blokuj kolan na górze · lędźwie przy oparciu',
           sets: '3×10–15', rest: '90 s' },
         { id: 'b5', name: 'Wyciskanie hantli nad głowę, siedząc',
+          video: 'https://www.youtube.com/watch?v=euL-EK3yH7s',
           meta: 'żebra w dół, nie wyginaj pleców · ciężar = jedna hantla',
           sets: '2–3×8–12', rest: '90 s' },
         { id: 'b6', name: 'Wspięcia na palce stojąc (łydki)', tag: 'pod rower', superset: true,
