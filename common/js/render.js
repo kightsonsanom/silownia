@@ -13,10 +13,17 @@ Gym.render = (function () {
     ]);
   }
 
-  // ex.video: link do instrukcji wideo (tylko https)
-  function videoLink(ex) {
-    if (!ex.video || !/^https:\/\//.test(ex.video)) return null;
-    return el('a', { class: 'vlink', href: ex.video, target: '_blank', rel: 'noopener noreferrer' }, ['▶ Jak wykonać']);
+  // Linki do instrukcji wideo (ex.video — patrz Gym.util.videos).
+  // Linki przypisane do wariantu pokazuje/ukrywa widgets.weightLogger po wyborze wariantu.
+  function videoLinks(ex) {
+    var list = Gym.util.videos(ex);
+    if (!list.length) return null;
+    return el('div', { class: 'vlinks' }, list.map(function (v) {
+      return el('a', {
+        class: 'vlink', href: v.url, target: '_blank', rel: 'noopener noreferrer',
+        'data-variant': v.variant != null ? String(v.variant) : null
+      }, ['▶ ' + (v.label || 'Jak wykonać')]);
+    }));
   }
 
   function exerciseRow(ex, idx) {
@@ -30,7 +37,7 @@ Gym.render = (function () {
             ex.tag ? el('span', { class: 'pill-tag', text: ex.tag }) : null
           ]),
           metaLine(ex),
-          videoLink(ex)
+          videoLinks(ex)
         ]),
         el('div', { class: 'right' }, [
           el('div', { class: 'reps' }, [

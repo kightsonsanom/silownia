@@ -44,5 +44,19 @@ Gym.util = (function () {
     return d.getDate() + '.' + (d.getMonth() + 1);
   }
 
-  return { el: el, fmt: fmt, parse: parse, relDate: relDate };
+  // Ujednolica linki wideo ćwiczenia do listy [{ url, label, variant }].
+  //   video: 'https://…'                       — jeden link
+  //   video: ['https://…', { url, label, variant }, …] — kilka linków;
+  //   variant = indeks z ex.variants → link widoczny tylko dla tego wariantu.
+  // Przepuszcza tylko adresy https.
+  function videos(ex) {
+    if (!ex.video) return [];
+    return [].concat(ex.video).map(function (v) {
+      return typeof v === 'string' ? { url: v } : v;
+    }).filter(function (v) {
+      return v && typeof v.url === 'string' && /^https:\/\//.test(v.url);
+    });
+  }
+
+  return { el: el, fmt: fmt, parse: parse, relDate: relDate, videos: videos };
 })();

@@ -14,7 +14,11 @@
   // ---- nagłówek ----
   document.title = P.title;
   document.getElementById('title').textContent = P.title;
-  document.getElementById('intro').textContent = P.intro;
+  var introEl = document.getElementById('intro');
+  [].concat(P.intro || []).forEach(function (line, i) {   // intro: tekst albo lista linii
+    if (i) introEl.appendChild(U.el('br'));
+    introEl.appendChild(document.createTextNode(line));
+  });
 
   // ---- zakładki i panele ----
   tabsEl.appendChild(R.tab(P.warmup.id, P.warmup.label));

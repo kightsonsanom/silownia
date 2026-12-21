@@ -24,6 +24,19 @@
     })));
   }
 
+  // Nazwa ćwiczenia + linki wideo + znaczniki priorytetu / superserii.
+  function nameCell(ex, ss) {
+    var links = Gym.util.videos(ex).map(function (v) {
+      var lbl = v.label || (v.variant != null && ex.variants ? ex.variants[v.variant] : 'wideo');
+      return el('a', { class: 'vlink', href: v.url, target: '_blank', rel: 'noopener noreferrer', text: '▶ ' + lbl });
+    });
+    var nodes = [ex.name];
+    links.forEach(function (a) { nodes.push(' · ', a); });
+    if (ex.tag) nodes.push(el('span', { class: 'pp', text: ' ' + marker }));
+    if (ss) nodes.push(el('span', { class: 'ss', text: ' ⇄' }));
+    return el('td', null, nodes);
+  }
+
   var host = document.getElementById('tables');
   if (!host) return;
   var hasTempo = P.days.some(function (d) { return d.exercises.some(function (ex) { return ex.tempo; }); });
@@ -36,13 +49,7 @@
       var ss = ex.superset || (prev && prev.superset);
       return el('tr', null, [
         el('td', { text: String(i + 1) }),
-        el('td', null, [
-          ex.video && /^https:\/\//.test(ex.video)
-            ? el('a', { class: 'vlink', href: ex.video, target: '_blank', rel: 'noopener noreferrer', text: ex.name + ' ▶' })
-            : ex.name,
-          ex.tag ? el('span', { class: 'pp', text: ' ' + marker }) : null,
-          ss ? el('span', { class: 'ss', text: ' ⇄' }) : null
-        ]),
+        nameCell(ex, ss),
         el('td', { class: 'n', text: ex.sets + (ex.per ? ' ' + ex.per : '') }),
         hasTempo ? el('td', { class: ex.tempo ? 'n' : null, text: ex.tempo || '—' }) : null,
         el('td', { text: ex.rest || '—' })

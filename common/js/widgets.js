@@ -35,6 +35,18 @@ Gym.widgets = (function () {
     function load() {
       inp.value = U.fmt(store.weight(key, sel));
       inp.setAttribute('data-wkey', wkey());
+      // linki wideo: pokaż wspólne + przypisane do wybranego wariantu
+      var box = row.querySelector('.vlinks');
+      if (box) {
+        var any = false;
+        box.querySelectorAll('.vlink').forEach(function (a) {
+          var v = a.getAttribute('data-variant');
+          var on = v == null || Number(v) === sel;
+          a.hidden = !on;
+          any = any || on;
+        });
+        box.hidden = !any;
+      }
     }
     function commit() {
       var raw = inp.value.trim();

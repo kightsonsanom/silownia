@@ -15,7 +15,9 @@
  *   log       — false = bez pola na ciężar (ćwiczenia z masą ciała)
  *   step      — krok przycisków −/+ (domyślnie weightStep)
  *   superset  — true = opcjonalna superseria z NASTĘPNYM ćwiczeniem
- *   video     — link (https) do instrukcji wideo, np. YouTube
+ *   video     — link(i) do instrukcji wideo (tylko https):
+ *                 'https://…'  albo  [{ url, label, variant }, …]
+ *                 variant = indeks z variants → link widoczny tylko przy tym wariancie
  *   (dostępne też: tempo, link, num — opis w tomek/js/plan.js)
  */
 window.Gym = window.Gym || {};
@@ -23,7 +25,10 @@ window.Gym = window.Gym || {};
 Gym.PLAN = {
   storageKey: 'gymlog_asia_v1',   // unikalny per osoba — wszystkie strony na github.io dzielą localStorage
   title: 'Plan treningowy — FBW',
-  intro: 'Dwa treningi na zmianę: A → B → A → B… 2× w tygodniu, z co najmniej 2 dniami przerwy (np. wt + pt). Około godziny razem z rozgrzewką.',
+  intro: [   // każda pozycja = nowa linia
+    'Dwa treningi na zmianę: A → B → A → B… 2× w tygodniu, z co najmniej 2 dniami przerwy (np. wt + pt). Około godziny razem z rozgrzewką.',
+    'Serie wprowadzające: przed pierwszym ćwiczeniem treningu 1–2 lekkie serie (ok. połowa ciężaru roboczego, 6–8 powtórzeń).'
+  ],
   weightStep: 1,
   tagMarker: '[N]',
   supersetRest: '~60 s',
@@ -35,8 +40,7 @@ Gym.PLAN = {
     items: [
       { name: 'Rower stacjonarny, lekko', meta: 'tempo, przy którym da się swobodnie rozmawiać', sets: '5 min' },
       { name: 'Mobilność', meta: 'krążenia bioder · wymachy nóg przód/bok · kot–krowa · krążenia ramion', sets: '~2 min' },
-      { name: 'Aktywacja', meta: 'mostek pośladkowy 1×12 · bird dog 1×6/str. · band pull-apart 1×15', sets: '~3 min' },
-      { name: 'Serie wprowadzające', meta: '1–2 lekkie serie pierwszego ćwiczenia', sets: '1–2' }
+      { name: 'Aktywacja', meta: 'mostek pośladkowy 1×12 · bird dog 1×6/str. · band pull-apart 1×15', sets: '~3 min' }
     ]
   },
 
@@ -47,18 +51,18 @@ Gym.PLAN = {
       note: 'Przód uda i pośladki + plecy i klatka.',
       exercises: [
         { id: 'a1', name: 'Przysiad goblet', tag: 'pod rower', variants: ['Goblet', 'Sztanga'],
-          video: 'https://www.youtube.com/shorts/7-80HiXX1K8',
+          video: [
+            { url: 'https://www.youtube.com/shorts/7-80HiXX1K8', label: 'Short', variant: 0 },
+            { url: 'https://www.youtube.com/watch?v=W1Kb-ri2780', label: 'Wideo', variant: 0 }
+          ],
           meta: 'hantla przy klatce · stopy na szerokość bioder lub szerzej · kolana nad palcami · w dół ~2–3 s',
           sets: '3×8–12', rest: '90 s–2 min' },
-        { id: 'a2', name: 'Mostek / hip thrust', tag: 'pod rower', variants: ['Mostek (podłoga)', 'Hip thrust (ławka)'],
+        { id: 'a2', name: 'Mostek / hip thrust', tag: 'pod rower',
           meta: 'broda lekko do klatki, żebra w dół · 1 s pauzy u góry, ściśnij pośladki',
           sets: '3×10–12', rest: '90 s' },
         { id: 'a3', name: 'Ściąganie drążka wyciągu',
           meta: 'chwyt trochę szerzej niż barki · najpierw łopatki w dół, potem łokcie do żeber',
           sets: '3×10–12', rest: '90 s' },
-        { id: 'a4', name: 'Wejścia na skrzynię (step-up)', tag: 'pod rower',
-          meta: 'skrzynia ~do kolana · pchaj piętą nogi na skrzyni, nie odbijaj się z dołu · ciężar = jedna hantla',
-          sets: '2–3×8–10', per: '/nogę', rest: '90 s' },
         { id: 'a5', name: 'Wyciskanie hantli, ławka płaska',
           meta: 'łopatki ściągnięte · opuszczaj do linii klatki · za ciężko? pompki o ławkę · ciężar = jedna hantla',
           sets: '3×8–12', rest: '90 s' },
@@ -78,15 +82,19 @@ Gym.PLAN = {
         { id: 'b1', name: 'Martwy ciąg rumuński (RDL)', tag: 'pod rower', variants: ['Hantle', 'Sztanga'],
           meta: 'plecy proste, biodra w tył, kolana lekko ugięte · ciężar blisko nóg · w dół do napięcia tyłu uda',
           sets: '3×8–12', rest: '2 min' },
-        { id: 'b2', name: 'Wypychanie na suwnicy (leg press)', tag: 'pod rower',
-          meta: 'stopy na szerokość bioder · nie blokuj kolan na górze · lędźwie przy oparciu',
-          sets: '3×10–15', rest: '90 s' },
+        { id: 'b4', name: 'Przysiad wykroczny / bułgarski', tag: 'pod rower', variants: ['Wykroczny', 'Bułgarski'],
+          video: [
+            { url: 'https://www.youtube.com/watch?v=yTt2J3-EZXo', variant: 0 },
+            { url: 'https://www.youtube.com/watch?v=_2n3_gIJ0H0', variant: 1 }
+          ],
+          meta: 'start: tylna stopa na ziemi; bułgarski, gdy technika pewna · ciężar = jedna hantla',
+          sets: '2–3×8–10', per: '/nogę', rest: '90 s' },
         { id: 'b3', name: 'Wiosłowanie wyciągiem siedząc',
           meta: 'klatka wysoko · ściągnij łopatki, łokcie wzdłuż tułowia',
           sets: '3×10–12', rest: '90 s' },
-        { id: 'b4', name: 'Przysiad wykroczny / bułgarski', tag: 'pod rower', variants: ['Wykroczny', 'Bułgarski'],
-          meta: 'start: tylna stopa na ziemi; bułgarski, gdy technika pewna · ciężar = jedna hantla',
-          sets: '2–3×8–10', per: '/nogę', rest: '90 s' },
+        { id: 'b2', name: 'Wypychanie na suwnicy (leg press)', tag: 'pod rower',
+          meta: 'stopy na szerokość bioder · nie blokuj kolan na górze · lędźwie przy oparciu',
+          sets: '3×10–15', rest: '90 s' },
         { id: 'b5', name: 'Wyciskanie hantli nad głowę, siedząc',
           meta: 'żebra w dół, nie wyginaj pleców · ciężar = jedna hantla',
           sets: '2–3×8–12', rest: '90 s' },

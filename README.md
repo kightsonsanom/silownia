@@ -47,7 +47,7 @@ python3 -m http.server 8000
 
 **Change exercises, sets, rest, cues** — edit only `<person>/js/plan.js`. The cheat sheet and the tables on `plan.html` both update.
 Field reference is in the comment at the top of `tomek/js/plan.js` (`id`, `name`, `meta`, `sets`, `per`, `rest`, `tempo`, `tag`, `variants`, `link`, `log`, `step`, `superset`, `num`, `video`).
-`video` adds a „▶ Jak wykonać” link under the exercise (and links the name in the plan.html table).
+`video` adds „▶” instruction links under the exercise: a URL string, or a list of `{ url, label, variant }` (with `variant` the link shows only when that variant chip is selected). `intro` can be a string or a list of lines.
 
 > ⚠️ Never rename an existing exercise `id` (or `link`) — saved weights are keyed by it. To replace an exercise, give it a new `id`. Reordering exercises is safe.
 
